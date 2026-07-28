@@ -1,0 +1,83 @@
+---
+const razones = [
+  {
+    titulo: 'Trayectoria',
+    texto: 'Más de 20 años diseñando, construyendo y cuidando espacios verdes en la Argentina.',
+  },
+  {
+    titulo: 'Equipo propio',
+    texto: 'Personal y herramientas propias: no dependemos de terceros.',
+  },
+  {
+    titulo: 'Presupuesto claro',
+    texto: 'El presupuesto que aprobás es el que pagás, sin sorpresas en la obra.',
+  },
+  {
+    titulo: 'Seguimiento',
+    texto: 'No entregamos y desaparecemos: acompañamos el jardín en el tiempo.',
+  },
+];
+---
+
+<section class="porque">
+  <div class="grid">
+    {
+      razones.map((r) => (
+        <div class="item">
+          <p class="eyebrow">{r.titulo}</p>
+          <p class="body">{r.texto}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .porque {
+    background: var(--bosque);
+    padding: 3rem 1.6rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .item {
+    border-top: 1px solid var(--salvia);
+    padding-top: 0.9rem;
+  }
+
+  .item .eyebrow {
+    color: var(--salvia);
+    font-size: 0.7rem;
+    margin: 0 0 0.45rem;
+  }
+
+  .item .body {
+    color: var(--crema);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (min-width: 900px) {
+    .porque {
+      padding: 5rem 4rem;
+    }
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.6rem 4.5rem;
+    }
+    .item .eyebrow {
+      font-size: 0.85rem;
+    }
+    .item .body {
+      font-size: 1.05rem;
+      max-width: 30ch;
+    }
+  }
+</style>

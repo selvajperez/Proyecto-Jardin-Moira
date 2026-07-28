@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/logo/icon.svg';
+---
+
+<header class="site-header">
+  <a class="logo-mark" href="/" aria-label="Proyecto Jardín — Inicio">
+    <Image src={icon} alt="Proyecto Jardín" width={90} height={130} />
+  </a>
+  <nav aria-label="Navegación principal">
+    <a href="#trabajos">Trabajos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    background: var(--crema);
+    position: relative;
+    z-index: 5;
+  }
+
+  .logo-mark {
+    display: inline-flex;
+    line-height: 0;
+  }
+  .logo-mark :global(img) {
+    height: 34px;
+    width: auto;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.9rem;
+  }
+  nav a {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--bosque);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 900px) {
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: transparent;
+      padding: 1.5rem 2.2rem 0;
+    }
+    .logo-mark {
+      background: var(--crema);
+      padding: 0.5rem 1.05rem;
+      box-shadow:
+        0 8px 20px rgba(4, 8, 4, 0.26),
+        0 1.5px 4px rgba(4, 8, 4, 0.14);
+    }
+    .logo-mark :global(img) {
+      height: 46px;
+    }
+    nav {
+      gap: 1.35rem;
+    }
+    nav a {
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      color: #ffffff;
+      text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.55),
+        0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+  }
+</style>

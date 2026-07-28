@@ -1,0 +1,98 @@
+:root {
+  --crema: #F7F3EC;
+  --bosque: #2D4A2D;
+  --jardin: #4A7C4A;
+  --salvia: #8AB88A;
+  --menta: #C8DFC8;
+  --tierra: #8B6914;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--crema);
+  color: var(--bosque);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.quote-serif {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.cta-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--jardin);
+  color: var(--crema);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  padding: 0.95rem 1.75rem;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cta-wa:hover {
+  background: var(--bosque);
+}
+
+.cta-wa svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.section {
+  width: 100%;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

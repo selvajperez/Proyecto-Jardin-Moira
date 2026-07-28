@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import f1 from '../assets/mastrabajos/1.jpg';
+import f2 from '../assets/mastrabajos/2.jpg';
+import f3 from '../assets/mastrabajos/3.jpg';
+import f4 from '../assets/mastrabajos/4.jpg';
+import f5 from '../assets/mastrabajos/5.jpg';
+import f6 from '../assets/mastrabajos/6.jpg';
+import f7 from '../assets/mastrabajos/7.jpg';
+import f8 from '../assets/mastrabajos/8.jpg';
+
+const trabajos = [
+  { src: f1, label: 'Residencial · Martinez', posY: '50%' },
+  { src: f2, label: 'Residencial · San Isidro', posY: '45%' },
+  { src: f3, label: 'Residencial · San Isidro', posY: '58%' },
+  { src: f4, label: 'Chacra · San A. de Giles', posY: '50%' },
+  { src: f5, label: 'Residencial · San Isidro', posY: '55%' },
+  { src: f6, label: 'Residencial · San Isidro', posY: '55%' },
+  { src: f7, label: 'Residencial · San Isidro', posY: '42%' },
+  { src: f8, label: 'Residencial · San Isidro', posY: '38%' },
+];
+---
+
+<section class="mas-trabajos">
+  <div class="grid">
+    {
+      trabajos.map((t) => (
+        <div class="cell" style={`--pos-y:${t.posY}`}>
+          <Image src={t.src} alt={t.label} widths={[300, 480, 700]} sizes="(min-width: 900px) 25vw, 50vw" quality={78} />
+          <span class="scrim" aria-hidden="true" />
+          <span class="label">{t.label}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .mas-trabajos {
+    background: var(--crema);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .cell {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+  .cell :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center var(--pos-y, 50%);
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 14, 8, 0.55) 0%, rgba(8, 14, 8, 0.2) 45%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .label {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.4rem;
+    right: 0.5rem;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.6),
+      0 1px 2px rgba(0, 0, 0, 0.55);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .label {
+      font-size: 0.85rem;
+      left: 1rem;
+      bottom: 0.8rem;
+      right: 1rem;
+    }
+  }
+</style>

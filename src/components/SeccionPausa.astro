@@ -1,0 +1,71 @@
+---
+import { getImage } from 'astro:assets';
+import estanqueDesktop from '../assets/pausa/estanque-desktop.jpg';
+import estanqueMobile from '../assets/pausa/estanque-mobile.jpg';
+
+const desktopImg = await getImage({ src: estanqueDesktop, width: 1000, quality: 82 });
+const mobileImg = await getImage({ src: estanqueMobile, width: 800, quality: 82 });
+---
+
+<section class="pausa">
+  <picture class="pausa-photo">
+    <source media="(min-width: 900px)" srcset={desktopImg.src} />
+    <img src={mobileImg.src} alt="Estanque con nenúfares, un banco de madera y árboles alrededor" loading="lazy" />
+  </picture>
+  <div class="pausa-texto">
+    <p class="quote-serif">No diseñamos jardines.<br />Diseñamos lugares donde quedarse.</p>
+  </div>
+</section>
+
+<style>
+  .pausa {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pausa-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .pausa-texto {
+    background: var(--menta);
+    padding: 3rem 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pausa-texto p {
+    margin: 0;
+    color: var(--bosque);
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 900px) {
+    .pausa {
+      flex-direction: row;
+    }
+    .pausa-photo {
+      flex: 0 0 50%;
+    }
+    .pausa-photo img {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .pausa-texto {
+      flex: 1;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0 4.5rem;
+    }
+    .pausa-texto p {
+      font-size: 1.7rem;
+      max-width: 15ch;
+    }
+  }
+</style>

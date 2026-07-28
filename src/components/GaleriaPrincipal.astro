@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import bannerSuperior from '../assets/galeria/banner-superior.jpg';
+import fotoA from '../assets/galeria/foto-a.jpg';
+import fotoB from '../assets/galeria/foto-b.jpg';
+import fotoC from '../assets/galeria/foto-c.jpg';
+import fotoD from '../assets/galeria/foto-d.jpg';
+import bannerInferior from '../assets/galeria/banner-inferior.jpg';
+
+const fotos = [
+  { src: fotoA, alt: 'Deck de madera junto a un estanque, con plantas tropicales en primer plano', posY: '58%' },
+  { src: fotoB, alt: 'Portón de acceso entre la vegetación de un jardín arbolado', posY: '50%' },
+  { src: fotoC, alt: 'Casa moderna vista desde una pradera de césped amplio', posY: '55%' },
+  { src: fotoD, alt: 'Sendero de piedra empedrado bordeado de plantas', posY: '62%' },
+];
+---
+
+<section class="galeria" id="trabajos">
+  <div class="banner">
+    <Image
+      src={bannerSuperior}
+      alt="Jardín con arquitectura moderna, palmeras y césped amplio"
+      widths={[480, 900, 1440, 1920]}
+      sizes="100vw"
+      quality={82}
+    />
+  </div>
+
+  <div class="grid">
+    {
+      fotos.map((foto) => (
+        <div class="cell" style={`--pos-y:${foto.posY}`}>
+          <Image src={foto.src} alt={foto.alt} widths={[420, 700, 1000]} sizes="(min-width: 900px) 50vw, 100vw" quality={80} />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="banner">
+    <Image
+      src={bannerInferior}
+      alt="Vista amplia de césped y arboleda con cielo despejado"
+      widths={[480, 900, 1440, 1920]}
+      sizes="100vw"
+      quality={82}
+    />
+  </div>
+</section>
+
+<style>
+  .galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .banner :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .cell {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+  .cell :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center var(--pos-y, 50%);
+  }
+
+  @media (min-width: 900px) {
+    .galeria {
+      gap: 10px;
+    }
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  }
+</style>
